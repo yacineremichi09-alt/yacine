@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single — Be Special.</title>
+<style>
+@import url('https://fonts.cdnfonts.com/css/anton');
+
+:root{
+--black:#0a0a0a;
+--cream:#f4f1ea;
+--lime:#d4ff3d;
+--red:#ff3b30;
+--grey:#7a7a72;
+--line: rgba(10,10,10,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+background:var(--cream);
+color:var(--black);
+font-family:'Helvetica Neue', Arial, sans-serif;
+overflow-x:hidden;
+}
+
+@font-face{
+font-family:'Anton';
+src:local('Anton');
+}
+
+.display{
+font-family:'Anton', 'Arial Narrow', sans-serif;
+text-transform:uppercase;
+letter-spacing:-0.01em;
+line-height:0.92;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+*{animation:none !important; transition:none !important;}
+}
+
+/* ===== NOISE / TEXTURE ===== */
+.grain{
+position:fixed; inset:0; pointer-events:none; z-index:999;
+opacity:0.035; mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAV ===== */
+header{
+position:fixed; top:0; left:0; right:0; z-index:100;
+display:flex; align-items:center; justify-content:space-between;
+padding:22px 5vw;
+background:rgba(244,241,234,0.88);
+backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);
+}
+.logo{
+font-size:clamp(22px,3vw,30px);
+font-family:'Anton',sans-serif;
+text-transform:uppercase;
+letter-spacing:-0.02em;
+}
+nav.links{
+display:flex; gap:36px;
+font-size:13px; font-weight:700;
+text-transform:uppercase; letter-spacing:0.08em;
+}
+nav.links a{
+color:var(--black); text-decoration:none;
+position:relative;
+}
+nav.links a::after{
+content:''; position:absolute; left:0; bottom:-6px;
+width:0%; height:2px; background:var(--lime);
+transition:width 0.25s ease;
+}
+nav.links a:hover::after{ width:100%; }
+
+@media (max-width:760px){
+nav.links{display:none;}
+}
+
+/* ===== HERO ===== */
+.hero{
+min-height:100vh;
+display:flex; flex-direction:column; justify-content:center;
+padding:140px 5vw 80px;
+position:relative;
+background:var(--black);
+color:var(--cream);
+overflow:hidden;
+}
+
+.hero-num{
+position:absolute;
+top:8vh; right:4vw;
+font-family:'Anton',sans-serif;
+font-size:clamp(140px,32vw,520px);
+color:rgba(244,241,234,0.05);
+line-height:1;
+user-select:none;
+z-index:0;
+}
+
+.hero-eyebrow{
+display:flex; align-items:center; gap:12px;
+font-size:13px; font-weight:700; letter-spacing:0.18em;
+text-transform:uppercase;
+color:var(--lime);
+margin-bottom:24px;
+z-index:1;
+}
+.hero-eyebrow .dot{
+width:8px; height:8px; border-radius:50%;
+background:var(--lime);
+animation:pulse 1.6s infinite;
+}
+@keyframes pulse{
+0%,100%{opacity:1; transform:scale(1);}
+50%{opacity:0.4; transform:scale(0.7);}
+}
+
+.hero h1{
+font-size:clamp(58px, 11vw, 168px);
+z-index:1;
+max-width:1100px;
+}
+.hero h1 span{ color:var(--lime); }
+
+.hero-sub{
+margin-top:28px;
+font-size:clamp(16px,1.6vw,20px);
+max-width:540px;
+color:rgba(244,241,234,0.72);
+line-height:1.55;
+z-index:1;
+}
+
+.hero-cta{
+margin-top:46px;
+display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+z-index:1;
+}
+.btn{
+display:inline-flex; align-items:center; gap:10px;
+padding:17px 34px;
+font-size:13px; font-weight:800; letter-spacing:0.08em;
+text-transform:uppercase;
+border-radius:999px;
+text-decoration:none;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary{
+background:var(--lime); color:var(--black);
+}
+.btn-primary:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 30px -8px rgba(212,255,61,0.5);
+}
+.btn-ghost{
+border:1px solid rgba(244,241,234,0.35);
+color:var(--cream);
+}
+.btn-ghost:hover{
+border-color:var(--cream);
+transform:translateY(-3px);
+}
+
+.scroll-cue{
+position:absolute; bottom:34px; left:5vw;
+display:flex; align-items:center; gap:10px;
+font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+color:rgba(244,241,234,0.5);
+}
+.scroll-cue .line{
+width:1px; height:34px; background:rgba(244,241,234,0.35);
+position:relative; overflow:hidden;
+}
+.scroll-cue .line::after{
+content:''; position:absolute; top:0; left:0; width:100%; height:40%;
+background:var(--lime);
+animation:scrolldown 1.8s infinite;
+}
+@keyframes scrolldown{
+0%{top:-40%;} 100%{top:100%;}
+}
+
+/* ===== MARQUEE ===== */
+.marquee{
+background:var(--lime);
+color:var(--black);
+overflow:hidden;
+white-space:nowrap;
+padding:14px 0;
+border-bottom:1px solid var(--black);
+border-top:1px solid var(--black);
+}
+.marquee-track{
+display:inline-flex;
+animation:scrollLeft 22s linear infinite;
+}
+.marquee-track span{
+font-family:'Anton',sans-serif;
+font-size:18px;
+text-transform:uppercase;
+letter-spacing:0.04em;
+padding:0 28px;
+display:flex; align-items:center; gap:28px;
+}
+@keyframes scrollLeft{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* ===== SECTION HEADER ===== */
+.section{ padding:120px 5vw; }
+.section-head{
+display:flex; justify-content:space-between; align-items:flex-end;
+margin-bottom:64px; gap:24px; flex-wrap:wrap;
+border-bottom:2px solid var(--black);
+padding-bottom:28px;
+}
+.section-tag{
+font-size:13px; font-weight:800; letter-spacing:0.16em;
+text-transform:uppercase; color:var(--grey);
+margin-bottom:10px;
+}
+.section-head h2{
+font-size:clamp(40px,6vw,84px);
+}
+.section-desc{
+max-width:380px; font-size:15px; color:var(--grey); line-height:1.6;
+}
+
+/* ===== ROSTER GRID ===== */
+.roster{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+gap:1px;
+background:var(--black);
+border:1px solid var(--black);
+}
+
+.kit-card{
+background:var(--cream);
+padding:36px 30px;
+position:relative;
+text-decoration:none;
+color:var(--black);
+display:flex; flex-direction:column;
+min-height:300px;
+overflow:hidden;
+transition:background 0.35s ease;
+}
+.kit-card:hover{ background:var(--black); color:var(--cream); }
+
+.kit-top{
+display:flex; justify-content:space-between; align-items:flex-start;
+margin-bottom:auto;
+}
+.kit-number{
+font-family:'Anton',sans-serif;
+font-size:52px;
+color:var(--line);
+transition:color 0.35s ease;
+line-height:1;
+}
+.kit-card:hover .kit-number{ color:rgba(244,241,234,0.14); }
+
+.kit-flag{
+font-size:34px;
+filter:grayscale(0.1);
+}
+
+.kit-body{ margin-top:30px; }
+.kit-country{
+font-size:12px; font-weight:800; letter-spacing:0.14em;
+text-transform:uppercase; color:var(--red);
+margin-bottom:8px;
+}
+.kit-card:hover .kit-country{ color:var(--lime); }
+
+.kit-name{
+font-family:'Anton',sans-serif;
+font-size:26px;
+text-transform:uppercase;
+line-height:1.05;
+margin-bottom:18px;
+}
+
+.kit-meta{
+display:flex; align-items:center; gap:10px;
+font-size:12px; font-weight:700; letter-spacing:0.06em;
+text-transform:uppercase;
+opacity:0.65;
+}
+
+.kit-cta{
+margin-top:22px;
+display:inline-flex; align-items:center; gap:10px;
+font-size:13px; font-weight:800; letter-spacing:0.06em;
+text-transform:uppercase;
+}
+.kit-cta .arrow{
+display:inline-block;
+transition:transform 0.3s ease;
+}
+.kit-card:hover .kit-cta .arrow{ transform:translateX(8px); }
+
+.kit-card::before{
+content:'';
+position:absolute; top:0; left:0; width:4px; height:0;
+background:var(--lime);
+transition:height 0.35s ease;
+}
+.kit-card:hover::before{ height:100%; }
+
+/* ===== ABOUT / MANIFESTO ===== */
+.manifesto{
+background:var(--black); color:var(--cream);
+padding:130px 5vw;
+text-align:center;
+position:relative;
+}
+.manifesto-tag{
+font-size:13px; font-weight:800; letter-spacing:0.18em;
+text-transform:uppercase; color:var(--lime);
+margin-bottom:28px;
+}
+.manifesto h3{
+font-size:clamp(34px,6vw,76px);
+max-width:1000px;
+margin:0 auto;
+}
+.manifesto h3 em{
+font-style:normal; color:var(--lime);
+}
+
+/* ===== INFO STRIP ===== */
+.strip{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+border-top:2px solid var(--black);
+border-bottom:2px solid var(--black);
+}
+.strip-item{
+padding:46px 5vw;
+border-right:1px solid var(--line);
+}
+.strip-item:last-child{ border-right:none; }
+.strip-num{
+font-family:'Anton',sans-serif;
+font-size:14px;
+color:var(--red);
+margin-bottom:14px;
+}
+.strip-item h4{
+font-family:'Anton',sans-serif;
+font-size:22px;
+text-transform:uppercase;
+margin-bottom:10px;
+}
+.strip-item p{
+font-size:14px; color:var(--grey); line-height:1.6;
+}
+
+/* ===== FOOTER ===== */
+footer{
+background:var(--cream);
+padding:80px 5vw 40px;
+}
+.footer-top{
+display:flex; justify-content:space-between; align-items:flex-start;
+flex-wrap:wrap; gap:40px;
+padding-bottom:60px;
+}
+.footer-logo{
+font-family:'Anton',sans-serif;
+font-size:clamp(48px,9vw,120px);
+line-height:0.85;
+}
+.footer-cols{
+display:flex; gap:64px; flex-wrap:wrap;
+}
+.footer-col h5{
+font-size:12px; font-weight:800; letter-spacing:0.14em;
+text-transform:uppercase; color:var(--grey);
+margin-bottom:16px;
+}
+.footer-col a{
+display:block; color:var(--black); text-decoration:none;
+font-size:14px; margin-bottom:10px;
+}
+.footer-col a:hover{ color:var(--red); }
+.footer-bottom{
+display:flex; justify-content:space-between; align-items:center;
+flex-wrap:wrap; gap:16px;
+border-top:1px solid var(--line);
+padding-top:26px;
+font-size:12px; color:var(--grey);
+letter-spacing:0.04em;
+}
+
+@media (max-width:600px){
+.section{padding:80px 5vw;}
+.hero{padding-top:120px;}
+}
+</style>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+<div class="logo">Single</div>
+<nav class="links">
+<a href="#roster">Collection</a>
+<a href="#about">Be Special</a>
+<a href="#info">Infos</a>
+<a href="#" id="login-nav-btn">Connexion</a>
+</nav>
+<a href="#roster" class="btn btn-ghost" style="padding:12px 24px;color:#0a0a0a;border-color:#0a0a0a;font-size:11px;">Voir les maillots</a>
+</header>
+
+<section class="hero">
+<div class="hero-num">26/27</div>
+<div class="hero-eyebrow"><span class="dot"></span> </div>
+<h1 class="display">Be <span>Special</span><br>Pas comme<br>les autres.</h1>
+<p class="hero-sub">Single cherche toujours a vous trouvez LES pieces en tendance.
+    Qu'attendez vous ? Passez commandes.
+</p>
+<div class="hero-cta">
+<a href="#roster" class="btn btn-primary">Découvrir la collection</a>
+<a href="#about" class="btn btn-ghost">Notre histoire</a>
+</div>
+<div class="scroll-cue"><div class="line"></div> Scroll</div>
+</section>
+
+<div class="marquee">
+<div class="marquee-track">
+<span>★ ESPAGNE ★ ARGENTINE ★ ALLEMAGNE ★ BELGIQUE ★ NORVÈGE ★ BRÉSIL ★ PAYS-BAS ★ FRANCE ★ ESPAGNE ★ ARGENTINE ★ ALLEMAGNE ★ BELGIQUE ★ NORVÈGE ★ BRÉSIL ★ PAYS-BAS ★ FRANCE ★</span>
+</div>
+</div>
+
+<section class="section" id="roster">
+<div class="section-head">
+<div>
+<div class="section-tag">Collection 26/27 — 8 nations</div>
+<h2 class="display">La sélection</h2>
+</div>
+<p class="section-desc">Chaque référence renvoie directement vers la fiche produit Maxi Kits correspondante. Clique pour voir le maillot en détail et commander.</p>
+</div>
+
+<div class="roster">
+
+<a class="kit-card" href="https://maxikits.com/es/produit/espagne-maillot-exterieur-22-23-version-player/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">01</div>
+<div class="kit-flag">🇪🇸</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Espagne</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/es/produit/argentina-jersey-de-visita-22-23/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">02</div>
+<div class="kit-flag">🇦🇷</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Argentine</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/produit/allemagne-maillot-exterieur-2020-21/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">03</div>
+<div class="kit-flag">🇩🇪</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Allemagne</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/es/produit/belgica-jersey-visitante-2020/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">04</div>
+<div class="kit-flag">🇧🇪</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Belgique</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/produit/norvege-maillot-exterieur-26-27-enfant/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">05</div>
+<div class="kit-flag">🇳🇴</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Norvège</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/produit/bresil-maillot-exterieur-26-27/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">06</div>
+<div class="kit-flag">🇧🇷</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Brésil</div>
+<div class="kit-name display">Maillot Domicile 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/en/produit/pays-bas-maillot-domicile-22-23-version-player/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">07</div>
+<div class="kit-flag">🇳🇱</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">Pays-Bas</div>
+<div class="kit-name display">Maillot Domicile 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+<a class="kit-card" href="https://maxikits.com/en/produit/france-away-jersey-26-27/" target="_blank" rel="noopener">
+<div class="kit-top">
+<div class="kit-number">08</div>
+<div class="kit-flag">🇫🇷</div>
+</div>
+<div class="kit-body">
+<div class="kit-country">France</div>
+<div class="kit-name display">Maillot Extérieur 26/27</div>
+<div class="kit-meta">Maxi Kits</div>
+<div class="kit-cta">Voir la référence <span class="arrow">→</span></div>
+</div>
+</a>
+
+</div>
+</section>
+
+<section class="manifesto" id="about">
+<div class="manifesto-tag">Notre philosophie</div>
+<h3 class="display">Single n'habille pas<br>la masse. Single habille<br><em>ceux qui sortent du lot.</em></h3>
+</section>
+
+<section class="strip" id="info">
+<div class="strip-item">
+<div class="strip-num display">01</div>
+<h4>Sélection pointue</h4>
+<p>8 nations, 8 maillots Coupe du Monde 26/27 choisis pour leur design et leur histoire.</p>
+</div>
+<div class="strip-item">
+<div class="strip-num display">02</div>
+<h4>Lien direct</h4>
+<p>Chaque référence renvoie en un clic vers la fiche produit officielle Maxi Kits.</p>
+</div>
+<div class="strip-item">
+<div class="strip-num display">03</div>
+<h4>Toujours à jour</h4>
+<p>La collection évolue avec les sorties officielles des équipementiers.</p>
+</div>
+<div class="strip-item">
+<div class="strip-num display">04</div>
+<h4>Be Special.</h4>
+<p>Un maillot, c'est une couleur, un blason, une histoire. Porte la tienne.</p>
+</div>
+</section>
+
+<footer>
+<div class="footer-top">
+<div class="footer-logo display">Single</div>
+<div class="footer-cols">
+<div class="footer-col">
+<h5>Collection</h5>
+<a href="#roster">Espagne</a>
+<a href="#roster">Argentine</a>
+<a href="#roster">Allemagne</a>
+<a href="#roster">Belgique</a>
+</div>
+<div class="footer-col">
+<h5>Plus</h5>
+<a href="#roster">Norvège</a>
+<a href="#roster">Brésil</a>
+<a href="#roster">Pays-Bas</a>
+<a href="#roster">France</a>
+</div>
+<div class="footer-col">
+<h5>Single</h5>
+<a href="#about">Be Special</a>
+<a href="#info">Infos</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Single — Be Special.</span>
+<span>Les liens de référence renvoient vers Maxi Kits.</span>
+</div>
+</footer>
+
+<!-- SYSTEME DE NOTIFICATION TOAST -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- MODAL DE CONNEXION -->
+<div id="login-modal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" id="close-login-btn">&times;</button>
+    <div class="modal-header">
+      <h3 class="display">Connexion</h3>
+      <p>Accéder au panneau d'administration</p>
+    </div>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-username">Identifiant</label>
+        <input type="text" id="login-username" required placeholder="Ex: admin">
+      </div>
+      <div class="form-group">
+        <label for="login-password">Mot de passe</label>
+        <input type="password" id="login-password" required placeholder="••••••••">
+      </div>
+      <div id="login-error" class="form-error"></div>
+      <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL AJOUT / EDITION DE MAILLOT -->
+<div id="jersey-modal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" id="close-jersey-btn">&times;</button>
+    <div class="modal-header">
+      <h3 class="display" id="jersey-modal-title">Ajouter un maillot</h3>
+      <p id="jersey-modal-subtitle">Ajouter une nouvelle référence à la collection</p>
+    </div>
+    <form id="jersey-form">
+      <input type="hidden" id="jersey-index">
+      <div class="form-row">
+        <div class="form-group col-4">
+          <label for="jersey-flag">Drapeau (Emoji)</label>
+          <input type="text" id="jersey-flag" required placeholder="🇫🇷" maxlength="10">
+        </div>
+        <div class="form-group col-8">
+          <label for="jersey-country">Pays</label>
+          <input type="text" id="jersey-country" required placeholder="Ex: France">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-4">
+          <label for="jersey-number">Numéro</label>
+          <input type="text" id="jersey-number" required placeholder="Ex: 09" maxlength="4">
+        </div>
+        <div class="form-group col-8">
+          <label for="jersey-meta">Source / Éditeur</label>
+          <input type="text" id="jersey-meta" required placeholder="Ex: Maxi Kits" value="Maxi Kits">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="jersey-name">Nom du maillot</label>
+        <input type="text" id="jersey-name" required placeholder="Ex: Maillot Extérieur 26/27">
+      </div>
+      <div class="form-group">
+        <label for="jersey-url">Lien de référence</label>
+        <input type="url" id="jersey-url" required placeholder="https://maxikits.com/...">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="cancel-jersey-btn" style="color:var(--black); border-color:var(--black);">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="submit-jersey-btn">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DOCK D'ADMINISTRATION FLOTTANT -->
+<div id="admin-dock" class="admin-dock">
+  <div class="dock-status">
+    <span class="dock-dot"></span>
+    <span class="dock-text">Mode Administrateur</span>
+  </div>
+  <div class="dock-divider"></div>
+  <div class="dock-actions">
+    <button class="dock-btn btn-add" id="dock-add-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Ajouter
+    </button>
+    <button class="dock-btn btn-logout" id="dock-logout-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      Déconnexion
+    </button>
+  </div>
+</div>
+
+</body>
+</html>
